@@ -29,14 +29,34 @@ public static void main (String[] args){//相当于主函数
         System.out.println("n0");
     }
     //新版switch语句，老板与c一样
-    int score=9;
+    int score=6;
     //直接让grade,接收switch的结果
     char grade=switch(score) {
         case 10, 9 -> 'A';//case后直接用->来指定返回结果，当存在多个匹配条件是用逗号隔开
         case 8 -> 'B';
-        case 6, 7 -> 'C';
+        case 6, 7->{//延迟返回结果，用yield来返回结果
+            System.out.println("我是前操作");
+            if(score==7){
+                yield 'C';
+            }
+            else{
+                yield 'c';
+            }
+        }
         default -> 'D';
     };//后面要加;
     System.out.println("学生等级为:" + grade);
+    //循环结构
+    //1  for循环和c语言一样
+    //2 while和c一样
+    //3 do while和c一样
+    //break一般是作用于最近的循环，但可以通过标签来指定，JAVA中是可以给代码加标签的,比如下面
+    outer:for(int k=0;k<10;k++){
+        System.out.println("kjk");
+        for(int j=0;j<10;j++){
+            break outer;//这样就可以在嵌套中直接跳出最外层循环
+        }
+    }
+
 }
         }
